@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mthokozisi Painters &amp; Contractors — Quality You Can Trust</title>
+<meta name="description" content="Painting, plumbing, waterproofing, roofing, tiling and building contractors. Quality you can trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #142A52;
+    --navy-deep: #0C1B38;
+    --orange: #E85D0F;
+    --orange-deep: #C24608;
+    --amber: #F2A63D;
+    --paper: #F7F4EE;
+    --paper-tile: #FFFFFF;
+    --ink: #1D2333;
+    --ink-soft: #4C5468;
+    --line: rgba(20,42,82,0.14);
+    --shadow: 0 18px 40px -18px rgba(12,27,56,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.92;
+    margin:0;
+    color:var(--navy-deep);
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.03em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- texture / drip bits ---------- */
+  .bg-fleck{
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(232,93,15,0.05) 0, transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(20,42,82,0.06) 0, transparent 40%);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy-deep);
+    border-bottom:3px solid var(--orange);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{width:42px;height:42px;flex:none;}
+  .brand-text{color:#fff; line-height:1;}
+  .brand-text b{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800; font-size:1.25rem; letter-spacing:0.02em;
+    display:block; text-transform:uppercase;
+  }
+  .brand-text span{
+    display:block; font-size:0.62rem; letter-spacing:0.16em;
+    color:var(--orange); text-transform:uppercase; margin-top:2px; font-weight:600;
+  }
+  nav.links{display:flex; gap:28px;}
+  nav.links a{
+    color:#cfd7ea; font-size:0.85rem; font-weight:600; text-transform:uppercase;
+    letter-spacing:0.06em; transition:color .2s ease; position:relative; padding:4px 0;
+  }
+  nav.links a:hover, nav.links a:focus-visible{color:#fff;}
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--orange);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .call-pill{
+    display:flex; align-items:center; gap:8px;
+    background:var(--orange); color:#fff !important;
+    padding:9px 16px; border-radius:3px; font-weight:700; font-size:0.85rem;
+    box-shadow:0 6px 14px -4px rgba(232,93,15,0.6);
+  }
+  .call-pill:hover{background:var(--orange-deep);}
+  .burger{display:none; background:none; border:none; color:#fff; cursor:pointer;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 70%, var(--navy) 100%);
+    padding:88px 0 0;
+  }
+  .hero-grid{
+    max-width:1180px; margin:0 auto; padding:0 28px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;
+  }
+  .eyebrow-strip{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--amber); font-weight:700; font-size:0.78rem; letter-spacing:0.18em;
+    text-transform:uppercase; margin-bottom:22px;
+  }
+  .eyebrow-strip::before{content:"";width:26px;height:2px;background:var(--amber);}
+  .hero h1{
+    color:#fff; font-size:clamp(2.8rem, 5.4vw, 4.6rem); font-weight:900;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--orange);
+    -webkit-text-stroke:0; position:relative;
+  }
+  .hero p.lede{
+    color:#c3ccdf; font-size:1.08rem; max-width:46ch; margin:22px 0 30px; line-height:1.55;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:14px 24px; border-radius:3px; font-weight:700; font-size:0.92rem;
+    text-transform:uppercase; letter-spacing:0.04em; border:2px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--orange); color:#fff; box-shadow:0 10px 24px -10px rgba(232,93,15,0.7);}
+  .btn-primary:hover{background:var(--orange-deep);}
+  .btn-ghost{border-color:rgba(255,255,255,0.35); color:#fff;}
+  .btn-ghost:hover{border-color:#fff; background:rgba(255,255,255,0.06);}
+  .hero-trades{
+    display:flex; flex-wrap:wrap; gap:10px 22px; padding-top:26px; border-top:1px solid rgba(255,255,255,0.14);
+  }
+  .hero-trades span{
+    color:#9fabc6; font-size:0.78rem; letter-spacing:0.05em; text-transform:uppercase;
+    display:flex; align-items:center; gap:7px; font-weight:600;
+  }
+  .hero-trades span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);}
+
+  .hero-swatch{
+    position:relative; aspect-ratio:1/1.05; border-radius:6px; overflow:visible;
+  }
+  .swatch-card{
+    position:absolute; border-radius:4px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; justify-content:flex-end; padding:16px;
+    color:#fff; font-family:'Big Shoulders Display', sans-serif; text-transform:uppercase;
+    background-size:cover; background-position:center;
+    border:1px solid rgba(255,255,255,0.12);
+  }
+  .sw1{
+    background-image: linear-gradient(180deg, rgba(20,42,82,0.15) 0%, rgba(12,27,56,0.92) 100%), url('painting.jpeg');
+    width:56%; height:52%; top:0; right:0; z-index:3; transform:rotate(3deg);
+  }
+  .sw2{
+    background-image: linear-gradient(180deg, rgba(20,42,82,0.15) 0%, rgba(12,27,56,0.92) 100%), url('roofing.jpeg');
+    width:52%; height:46%; bottom:6%; left:0; z-index:2; transform:rotate(-4deg);
+  }
+  .sw3{
+    background-image: linear-gradient(180deg, rgba(20,42,82,0.15) 0%, rgba(12,27,56,0.92) 100%), url('tiling.jpeg');
+    width:38%; height:30%; bottom:0; right:6%; z-index:4; transform:rotate(-2deg);
+  }
+  .swatch-card b{font-size:1.05rem; font-weight:800; text-shadow:0 2px 4px rgba(0,0,0,0.3);}
+  .swatch-card small{font-family:'Archivo',sans-serif; text-transform:none; font-size:0.68rem; opacity:0.95; letter-spacing:0.02em; text-shadow:0 1px 2px rgba(0,0,0,0.3);}
+
+  /* drip divider */
+  .drip-divider{display:block; width:100%; height:46px; margin-top:60px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:84px 0;}
+  .sec-head{max-width:640px; margin-bottom:48px;}
+  .sec-tag{
+    color:var(--orange); font-weight:700; font-size:0.78rem; letter-spacing:0.18em;
+    text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .sec-tag::before{content:"";width:26px;height:2px;background:var(--orange);}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);}
+  .sec-head p{color:var(--ink-soft); margin-top:14px; font-size:1.02rem; line-height:1.6; max-width:56ch;}
+
+  /* ---------- services (paint chip cards) ---------- */
+  .chip-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .chip{
+    position:relative; background:var(--paper-tile); border-radius:4px;
+    box-shadow:0 2px 0 var(--line), 0 12px 26px -18px rgba(12,27,56,0.35);
+    padding:26px 22px 24px; transition:transform .22s ease, box-shadow .22s ease;
+    border-top:8px solid var(--tint, var(--orange));
+  }
+  .chip::before{
+    content:"";position:absolute; top:-8px; left:22px; width:38px; height:8px;
+    background:rgba(255,255,255,0.55); border-radius:0 0 3px 3px;
+  }
+  .chip:hover{transform:translateY(-6px); box-shadow:0 20px 34px -18px rgba(12,27,56,0.45);}
+  .chip .num{
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--ink-soft);
+    letter-spacing:0.05em; margin-bottom:16px; display:block;
+  }
+  .chip h3{font-size:1.5rem; color:var(--navy-deep); margin-bottom:10px;}
+  .chip p{color:var(--ink-soft); font-size:0.92rem; line-height:1.55; margin:0;}
+  .chip-icon{width:34px;height:34px; margin-bottom:14px; color:var(--tint,var(--orange));}
+
+  /* ---------- gallery carousel ---------- */
+  .gallery-carousel-wrapper {
+    position: relative;
+    margin-top: 20px;
+  }
+  .gallery-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+    scroll-behavior: smooth;
+    padding: 10px 0 30px;
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none; /* Hide scrollbar Chrome/Safari */
+  }
+  .gallery-item {
+    flex: 0 0 calc(33.333% - 14px);
+    scroll-snap-align: start;
+    background: var(--paper-tile);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px -10px rgba(12,27,56,0.2);
+    border: 1px solid var(--line);
+    transition: transform 0.3s ease;
+  }
+  .gallery-item:hover {
+    transform: translateY(-4px);
+  }
+  .gallery-img-box {
+    aspect-ratio: 4/3;
+    background: #e3e0d8;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover .gallery-img-box img {
+    transform: scale(1.05);
+  }
+  .gallery-meta {
+    padding: 18px 20px;
+    border-top: 3px solid var(--orange);
+  }
+  .gallery-meta h4 {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 1.3rem;
+    margin: 0 0 4px 0;
+    color: var(--navy-deep);
+    text-transform: uppercase;
+  }
+  .gallery-meta p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+  /* carousel controls */
+  .carousel-nav-btn {
+    position: absolute;
+    top: calc(50% - 20px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy-deep);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: var(--shadow);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .carousel-nav-btn:hover {
+    background: var(--orange);
+    transform: scale(1.05);
+  }
+  .carousel-nav-btn.prev { left: -22px; }
+  .carousel-nav-btn.next { right: -22px; }
+  .carousel-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #ccc;
+  }
+  .carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .indicator-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(20, 42, 82, 0.2);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .indicator-dot.active {
+    background: var(--orange);
+    width: 22px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-item {
+      flex: 0 0 calc(50% - 10px);
+    }
+    .carousel-nav-btn.prev { left: -10px; }
+    .carousel-nav-btn.next { right: -10px; }
+  }
+  @media (max-width: 560px) {
+    .gallery-item {
+      flex: 0 0 100%;
+    }
+    .carousel-nav-btn {
+      display: none; /* Swipe is primary on mobile */
+    }
+  }
+
+  /* ---------- process ---------- */
+  .process{
+    background:var(--navy-deep); color:#fff; position:relative; overflow:hidden;
+  }
+  .process .sec-head h2{color:#fff;}
+  .process .sec-head p{color:#aab4cc;}
+  .process .sec-tag{color:var(--amber);}
+  .process .sec-tag::before{background:var(--amber);}
+  .step-row{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid rgba(255,255,255,0.14);}
+  .step{
+    padding:30px 22px 8px; border-right:1px solid rgba(255,255,255,0.14); position:relative;
+  }
+  .step:last-child{border-right:none;}
+  .step .step-num{
+    font-family:'Big Shoulders Display', sans-serif; font-weight:900; font-size:2.6rem;
+    color:var(--orange); display:block; margin-bottom:10px;
+  }
+  .step h4{font-family:'Big Shoulders Display',sans-serif; text-transform:uppercase; font-size:1.15rem; margin-bottom:8px; color:#fff;}
+  .step p{color:#aab4cc; font-size:0.88rem; line-height:1.55; margin:0;}
+
+  /* ---------- trust strip ---------- */
+  .trust{
+    background:var(--paper-tile); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .trust-item{display:flex; gap:14px; align-items:flex-start;}
+  .trust-item .ic{
+    width:40px;height:40px; flex:none; border-radius:4px; background:rgba(232,93,15,0.1);
+    display:flex; align-items:center; justify-content:center; color:var(--orange);
+  }
+  .trust-item h4{font-size:1rem; color:var(--navy-deep); margin-bottom:5px; font-weight:700; text-transform:none; font-family:'Archivo',sans-serif;}
+  .trust-item p{margin:0; color:var(--ink-soft); font-size:0.85rem; line-height:1.5;}
+
+  /* ---------- coverage / area ---------- */
+  .coverage{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .coverage-copy p{color:var(--ink-soft); line-height:1.65; font-size:1rem; margin-bottom:16px;}
+  .tag-list{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .tag-list span{
+    background:#EFEFE6; border:1px solid var(--line); padding:7px 14px; border-radius:20px;
+    font-size:0.8rem; font-weight:600; color:var(--navy-deep);
+  }
+  .coverage-visual{
+    position:relative; background:var(--navy); border-radius:6px; padding:34px;
+    box-shadow:var(--shadow); color:#fff;
+  }
+  .coverage-visual h3{color:#fff; font-size:1.6rem; margin-bottom:16px;}
+  .coverage-visual ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .coverage-visual li{
+    display:flex; align-items:center; gap:10px; font-size:0.92rem; color:#dbe1ef;
+    padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .coverage-visual li:last-child{border-bottom:none; padding-bottom:0;}
+  .coverage-visual li::before{content:"";width:8px;height:8px;background:var(--orange); flex:none;}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--paper);}
+  .contact-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:0; border-radius:6px; overflow:hidden; box-shadow:var(--shadow);}
+  .contact-info{background:var(--navy-deep); color:#fff; padding:48px 40px;}
+  .contact-info h2{color:#fff; font-size:2.2rem; margin-bottom:14px;}
+  .contact-info p{color:#aab4cc; line-height:1.6; margin-bottom:30px;}
+  .cinfo-row{display:flex; gap:14px; align-items:flex-start; margin-bottom:22px;}
+  .cinfo-row .ic{width:38px;height:38px; flex:none; border-radius:4px; background:rgba(232,93,15,0.18); display:flex; align-items:center; justify-content:center; color:var(--orange);}
+  .cinfo-row a, .cinfo-row div{color:#fff; font-weight:600; font-size:0.98rem;}
+  .cinfo-row small{display:block; color:#8b96b3; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; margin-top:2px;}
+  .contact-form{background:#fff; padding:48px 40px;}
+  .contact-form h3{font-size:1.5rem; color:var(--navy-deep); margin-bottom:6px;}
+  .contact-form > p{color:var(--ink-soft); font-size:0.88rem; margin-bottom:26px;}
+  .f-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--navy-deep);}
+  input, select, textarea{
+    border:1.5px solid var(--line); border-radius:3px; padding:11px 13px; font-family:'Archivo',sans-serif;
+    font-size:0.92rem; color:var(--ink); background:#fbfbf8; transition:border-color .2s ease, background .2s ease;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline:none; border-color:var(--orange); background:#fff;
+  }
+  textarea{resize:vertical; min-height:90px;}
+  .submit-btn{
+    width:100%; border:none; background:var(--orange); color:#fff; padding:14px; border-radius:3px;
+    font-weight:700; text-transform:uppercase; letter-spacing:0.05em; cursor:pointer; margin-top:6px;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--orange-deep);}
+  .form-note{font-size:0.76rem; color:var(--ink-soft); margin-top:12px; text-align:center;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-deep); color:#8b96b3; padding:34px 0; border-top:3px solid var(--orange);}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:0.82rem;}
+  .foot-row .fbrand{display:flex; align-items:center; gap:10px; color:#cfd7ea; font-weight:700;}
+  .foot-links{display:flex; gap:20px;}
+  .foot-links a{color:#8b96b3;}
+  .foot-links a:hover{color:#fff;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--orange); outline-offset:2px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px){
+    nav.links{display:none;}
+    .burger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-swatch{max-width:340px; margin:40px auto 0;}
+    .chip-grid{grid-template-columns:1fr 1fr;}
+    .step-row{grid-template-columns:1fr 1fr;}
+    .step{border-bottom:1px solid rgba(255,255,255,0.14);}
+    .trust-grid{grid-template-columns:1fr 1fr;}
+    .coverage{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width: 560px){
+    .chip-grid{grid-template-columns:1fr;}
+    .step-row{grid-template-columns:1fr;}
+    .trust-grid{grid-template-columns:1fr;}
+    .f-row{grid-template-columns:1fr;}
+    .hero-ctas{flex-direction:column; align-items:stretch;}
+    .btn{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 3 L44 10 V22 C44 33 36 41 24 45 C12 41 4 33 4 22 V10 Z" fill="#0C1B38" stroke="#E85D0F" stroke-width="1.5"/>
+        <path d="M14 30 Q24 20 34 30" stroke="#E85D0F" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="18" r="6" fill="#F2A63D"/>
+      </svg>
+      <span class="brand-text"><b>Mthokozisi</b><span>Painters &amp; Contractors</span></span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#process">How We Work</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="call-pill" href="tel:+27815390408">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+      081 539 0408
+    </a>
+    <button class="burger" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-bottom:0;">
+    <div class="bg-fleck"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow-strip">Painters &amp; Contractors · Johannesburg</div>
+        <h1>Quality <em>you can trust</em>,<br>coat by coat.</h1>
+        <p class="lede">From a single feature wall to a full building refurbishment — painting, plumbing, waterproofing, roofing, tiling and building work, handled by one reliable crew.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="tel:+27815390408">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1L6.6 10.8z" fill="currentColor"/></svg>
+            Call for a Quote
+          </a>
+          <a class="btn btn-ghost" href="#contact">Request a Callback</a>
+        </div>
+        <div class="hero-trades">
+          <span>Painting</span><span>Plumbing</span><span>Waterproofing</span><span>Roofing</span><span>Tiling</span><span>Building</span>
+        </div>
+      </div>
+      <div class="hero-swatch" aria-hidden="true">
+        <div class="swatch-card sw1"><b>Painting</b><small>Interior &amp; Exterior</small></div>
+        <div class="swatch-card sw2"><b>Roofing</b><small>Repair &amp; waterproof</small></div>
+        <div class="swatch-card sw3"><b>Tiling</b><small>Floors &amp; walls</small></div>
+      </div>
+    </div>
+    <svg class="drip-divider" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 H1200 V16 C1150,16 1140,40 1110,40 C1085,40 1080,20 1055,20 C1030,20 1022,38 995,38 C965,38 960,14 930,14 C900,14 895,34 865,34 C835,34 830,12 800,12 C765,12 760,30 730,30 C700,30 695,10 665,10 C630,10 625,26 595,26 C565,26 560,8 530,8 C495,8 490,22 460,22 C430,22 425,6 395,6 C360,6 355,18 325,18 C295,18 290,4 260,4 C225,4 220,16 190,16 C160,16 155,2 125,2 C95,2 90,12 60,12 C40,12 20,4 0,8 Z" fill="#F7F4EE"/>
+    </svg>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">What We Do</div>
+        <h2>Six trades. One crew you can call once.</h2>
+        <p>Every job starts life as a paint chip on this wall — pick a trade below to see what's covered.</p>
+      </div>
+      <div class="chip-grid">
+
+        <div class="chip" style="--tint:#E85D0F;">
+          <span class="num">01 / PAINT</span>
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none"><path d="M3 15l6 6M14 6l4 4-9 9H5v-4l9-9z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6l2-2 4 4-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Painting</h3>
+          <p>Interior and exterior painting — walls, ceilings, trims and full repaints, prepped and finished properly.</p>
+        </div>
+
+        <div class="chip" style="--tint:#142A52;">
+          <span class="num">02 / WATER</span>
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <h3>Plumbing</h3>
+          <p>Leak repairs, fittings and general plumbing maintenance for homes and small commercial spaces.</p>
+        </div>
+
+        <div class="chip" style="--tint:#F2A63D;">
+          <span class="num">03 / SEAL</span>
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 12a8 8 0 0 1 16 0M4 12a8 8 0 0 0 16 0" stroke="currentColor" stroke-width="1.6"/></svg>
+          <h3>Waterproofing</h3>
+          <p>Roof, wall and wet-area waterproofing to stop leaks and damp before they spread further.</p>
+        </div>
+
+        <div class="chip" style="--tint:#E85D0F;">
+          <span class="num">04 / ROOF</span>
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 4l9 8M6 11v9h12v-9" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <h3>Roofing</h3>
+          <p>Roof repairs, sheeting and maintenance, carried out to keep the structure sound and dry.</p>
+        </div>
+
+        <div class="chip" style="--tint:#142A52;">
+          <span class="num">05 / TILE</span>
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="3" width="8" height="8" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="13" width="8" height="8" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="8" height="8" stroke="currentColor" stroke-width="1.6"/></svg>
+          <h3>Tiling</h3>
+          <p>Floor and wall tiling for kitchens, bathrooms and living spaces, laid straight and grouted clean.</p>
+        </div>
+
+        <div class="chip" style="--tint:#F2A63D;">
+          <span class="num">06 / BUILD</span>
+          <svg class="chip-icon" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <h3>Building</h3>
+          <p>General building work and small renovations — extensions, repairs and structural touch-ups.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" style="background-color: #EFEFE6; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Our Showcase</div>
+        <h2>Latest Work Gallery</h2>
+        <p>A look at some of our recently completed residential and commercial projects around Johannesburg.</p>
+      </div>
+
+      <div class="gallery-carousel-wrapper">
+        <!-- Arrow Navigation Buttons -->
+        <button class="carousel-nav-btn prev" id="prevBtn" aria-label="Previous Slide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <button class="carousel-nav-btn next" id="nextBtn" aria-label="Next Slide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+
+        <!-- Carousel Track -->
+        <div class="gallery-track" id="galleryTrack">
+          <!-- Slide 1: Painting -->
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="1.jpeg" alt="Interior Painting Project">
+            </div>
+            <div class="gallery-meta">
+              <h4>Black &amp; Roofing</h4>
+              <p>Precision  &amp; clean roofing</p>
+            </div>
+          </div>
+
+          <!-- Slide 2: Tiling -->
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="2.jpeg" alt="Kitchen & Bathroom Tiling">
+            </div>
+            <div class="gallery-meta">
+              <h4>Interior &amp; Exterior Painting</h4>
+              <p>Precision wall &amp; trim painting with clean protective masking.</p>
+            </div>
+          </div>
+
+          <!-- Slide 3: Roofing -->
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="3.jpeg" alt="Roof Restoration and Repairs">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <!-- Slide 4: Waterproofing -->
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="4.jpeg" alt="Wet Area Waterproofing">
+            </div>
+            <div class="gallery-meta">
+              <h4>Multi-layer Waterproofing</h4>
+              <p>Stopping active damp using premium membrane sealing technology.</p>
+            </div>
+          </div>
+
+          <!-- Slide 5: Plumbing/Renovation -->
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="5.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="6.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="7.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Interior &amp; Exterior Painting</h4>
+              <p>Precision wall &amp; trim painting with clean protective masking.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="8.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="9.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+
+            <div class="gallery-meta">
+              <h4>Interior &amp; Exterior Painting</h4>
+              <p>Precision wall &amp; trim painting with clean protective masking.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="10.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="11.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="12.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="13.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Plumbing &amp; Bathroom Upgrades</h4>
+              <p>Complete pipe layouts and modern sanitations fitted smoothly.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="14.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Roof Restoration</h4>
+              <p>Full leak investigation, metal sheeting replacements and seal coating.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="15.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Roof Restoration</h4>
+              <p>Full leak investigation, metal sheeting replacements and seal coating.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="16.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Roof Restoration</h4>
+              <p>Full leak investigation, metal sheeting replacements and seal coating.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="17.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Roof Restoration</h4>
+              <p>Full leak investigation, metal sheeting replacements and seal coating.</p>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <div class="gallery-img-box">
+              <img src="18.jpeg" alt="Bathroom plumbing and fittings">
+            </div>
+            <div class="gallery-meta">
+              <h4>Roof Restoration</h4>
+              <p>Full leak investigation, metal sheeting replacements and seal coating.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Indicators -->
+        <div class="carousel-indicators" id="carouselIndicators"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">How We Work</div>
+        <h2>From first call to final coat.</h2>
+        <p>A straightforward process so you always know what's happening on your property and when.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="step-row">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h4>You Call or Message</h4>
+          <p>Tell us what needs doing and where. We'll ask a few questions to understand the scope.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h4>Site Visit &amp; Quote</h4>
+          <p>We come look at the job in person and put together a clear, itemised quote.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h4>We Get to Work</h4>
+          <p>Materials sorted, site protected, and the job carried out to the standard we'd want in our own home.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h4>Walkthrough &amp; Handover</h4>
+          <p>We walk the finished job with you and only call it done once you're happy with it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust" style="padding:56px 0;">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h4>One point of contact</h4><p>No middlemen — you speak directly to the crew doing the work.</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 6.5L22 9l-5 5 1.2 7L12 17.5 5.8 21 7 14 2 9l7-.5L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><h4>Multi-trade crew</h4><p>Paint, plumbing, roofing and building under one job — fewer contractors to manage.</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><h4>Clear, itemised quotes</h4><p>You know the cost and scope before any work begins — no surprises after.</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div><h4>Reliable turnaround</h4><p>We agree a timeline upfront and keep you updated if anything changes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
+  <section id="coverage">
+    <div class="wrap coverage">
+      <div class="coverage-copy">
+        <div class="sec-tag">Where We Work</div>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:16px;">Based in Johannesburg, ready to travel to the job.</h2>
+        <p>We take on residential and small commercial projects across the greater Johannesburg area — from a single room repaint to a full multi-trade renovation.</p>
+        <p>Get in touch with your address and a short description of the work, and we'll confirm whether it falls within our service area.</p>
+        <div class="tag-list">
+          <span>Residential</span><span>Small Commercial</span><span>Maintenance Contracts</span><span>Once-off Jobs</span>
+        </div>
+      </div>
+      <div class="coverage-visual">
+        <h3>Get a Quote</h3>
+        <ul>
+          <li>Call or WhatsApp your details</li>
+          <li>We schedule a site visit</li>
+          <li>Receive an itemised quote</li>
+          <li>Confirm and we get to work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Let's Talk<br>About Your Job.</h2>
+          <p>Call, WhatsApp or email us your details and we'll get back to you to arrange a site visit and quote.</p>
+
+          <div class="cinfo-row">
+            <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1L6.6 10.8z" fill="currentColor"/></svg></div>
+            <div>
+              <a href="tel:+27815390408">081 539 0408</a>
+              <small>Primary</small>
+            </div>
+          </div>
+          <div class="cinfo-row">
+            <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1L6.6 10.8z" fill="currentColor"/></svg></div>
+            <div>
+              <a href="tel:+27663532910">066 353 2910</a>
+              <small>Alternate</small>
+            </div>
+          </div>
+          <div class="cinfo-row">
+            <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6z" stroke="currentColor" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <div>
+              <a href="mailto:nhlanhlamthokozisi748@gmail.com" style="word-break:break-all;">nhlanhlamthokozisi748@gmail.com</a>
+              <small>Email</small>
+            </div>
+          </div>
+          <div class="cinfo-row">
+            <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></div>
+            <div>
+              <div>Johannesburg &amp; surrounds</div>
+              <small>Service Area</small>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="quoteForm">
+          <h3>Request a Quote</h3>
+          <p>Fill in a few details and we'll call you back to arrange a site visit.</p>
+          <div class="f-row">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" required placeholder="081 234 5678">
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="field full">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option>Painting</option>
+                <option>Plumbing</option>
+                <option>Waterproofing</option>
+                <option>Roofing</option>
+                <option>Tiling</option>
+                <option>Building</option>
+                <option>More than one</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="field full">
+              <label for="message">Tell us about the job</label>
+              <textarea id="message" name="message" placeholder="Location and a short description of the work"></textarea>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">Send Request</button>
+          <p class="form-note">Prefer to talk now? Call 081 539 0408.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="fbrand">
+      <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3 L44 10 V22 C44 33 36 41 24 45 C12 41 4 33 4 22 V10 Z" fill="#0C1B38" stroke="#E85D0F" stroke-width="1.5"/>
+        <circle cx="24" cy="18" r="6" fill="#F2A63D"/>
+      </svg>
+      Mthokozisi Painters &amp; Contractors
+    </div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#process">How We Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>© <span id="year"></span> Mthokozisi Painters &amp; Contractors</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('quoteForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const service = document.getElementById('service').value;
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nService: ${service}\nDetails: ${message}`
+    );
+    window.location.href = `mailto:nhlanhlamthokozisi748@gmail.com?subject=Quote Request - ${encodeURIComponent(service||'General')}&body=${body}`;
+  });
+
+  // burger toggle for mobile nav
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('nav.links');
+  burger.addEventListener('click', function(){
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.cssText = open ? '' : 'display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:#0C1B38; padding:18px 28px; gap:16px; border-bottom:3px solid #E85D0F;';
+  });
+
+  // ---------- GALLERY CAROUSEL JS ----------
+  const track = document.getElementById('galleryTrack');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const indicatorsContainer = document.getElementById('carouselIndicators');
+  const items = track.querySelectorAll('.gallery-item');
+
+  // Generate indicator dots dynamically
+  items.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.classList.add('indicator-dot');
+    if (idx === 0) dot.classList.add('active');
+    dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      const itemWidth = items[0].getBoundingClientRect().width + 20; // item width + gap
+      track.scrollTo({ left: itemWidth * idx, behavior: 'smooth' });
+    });
+    indicatorsContainer.appendChild(dot);
+  });
+
+  const dots = indicatorsContainer.querySelectorAll('.indicator-dot');
+
+  // Handle scroll snap updates to indicators and arrow disabling
+  function updateCarouselState() {
+    const scrollLeft = track.scrollLeft;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const itemWidth = items[0].getBoundingClientRect().width + 20;
+    
+    // Determine active index
+    const activeIndex = Math.round(scrollLeft / itemWidth);
+    
+    // Update dots
+    dots.forEach((dot, index) => {
+      if (index === activeIndex) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+
+    // Handle button disabling at boundaries
+    prevBtn.disabled = scrollLeft <= 5;
+    nextBtn.disabled = scrollLeft >= maxScroll - 5;
+  }
+
+  track.addEventListener('scroll', updateCarouselState);
+  window.addEventListener('resize', updateCarouselState);
+
+  // Button Listeners
+  prevBtn.addEventListener('click', () => {
+    const itemWidth = items[0].getBoundingClientRect().width + 20;
+    track.scrollBy({ left: -itemWidth, behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    const itemWidth = items[0].getBoundingClientRect().width + 20;
+    track.scrollBy({ left: itemWidth, behavior: 'smooth' });
+  });
+
+  // Initialize
+  updateCarouselState();
+</script>
+
+</body>
+</html>
